@@ -8,8 +8,11 @@ series: ["Test-driven NES development"]
 series_order: 1
 translationKey: test-driven-nes-development-part-1
 author: Andrea Manzini
-date: 2026-12-01
-draft: true
+date: 2026-11-30
+cover:
+  image: "/img/nes_tdd/nes-famicom-hero.jpg"
+  alt: "Console Nintendo Famicom con controller"
+  caption: "Nintendo Famicom. Foto: Evan-Amos, pubblico dominio"
 ---
 
 ## 🎮 Perché testare un gioco per NES?

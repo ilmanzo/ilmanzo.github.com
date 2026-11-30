@@ -286,8 +286,9 @@ Ingegnere di sistema e specialista in Quality Engineering Automation con oltre t
   <div class="cv-card">
     <h3>Talk & Interventi</h3>
     <ul>
-      <li><strong>2026</strong>: <a href="https://linuxdaymilano.org/">Linux Day Milano</a> (<em>eBPF Binary Coverage</em>)</li>
-      <li><strong>2026</strong>: <a href="https://linktr.ee/mantovadev">Mantova Dev</a> (<em>Green Computing in pratica</em>)</li>
+      <li><strong>2026</strong>: <a href="https://lugotto.it/linux-day-reloaded-2026/">Linux Day Reloaded Brescia</a> (<em>Professione Opensource</em>)[Video](https://peertube.uno/w/2vzAZfNvBeeLwe6gw1gxdB)</li>
+      <li><strong>2026</strong>: <a href="https://linuxdaymilano.org/">Linux Day Milano</a> (<em>eBPF Binary Coverage</em>)[Video](https://youtu.be/HWc085z44dQ?is=B8eng74cX63tpUSy)</li>
+      <li><strong>2026</strong>: <a href="https://linktr.ee/mantovadev">Mantova Dev</a> (<em>Green Computing in pratica</em>)[Video](https://www.youtube.com/live/14IwzV3kSEE)</li>
       <li><strong>2026</strong>: <a href="https://devfest.gdgvicenza.it/">GDG DevFest Vicenza</a> (<em>5+1 systemd features</em>)</li>
       <li><strong>2026</strong>: <a href="https://events.opensuse.org/conferences/ODS26">ODS 2026 / SUSECON Praga</a> (<em>Green Computing CLI</em>)</li>
       <li><strong>2025</strong>: <a href="https://devfest25.gdgvenezia.it/speakers/andrea-manzini/">DevFest Venezia</a> & <a href="https://www.techcommunityday.it/">Tech Community Day</a></li>

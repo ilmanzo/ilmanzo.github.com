@@ -17,7 +17,7 @@ cover:
 
 ## 🎮 Perché testare un gioco per NES?
 
-Durante la Hack Week 26 ho scritto [Hack to the Future](https://github.com/ilmanzo/hw26-hack-to-the-future), un endless runner per il Nintendo Entertainment System, in C. Una console del 1983 non ha debugger a cui attaccarsi, non ha `printf` e non ha framework di test. Ha però un emulatore: [Mesen2](https://github.com/SourMesen/Mesen2) integra un motore di scripting **Lua** e una modalità headless `--testRunner`, quindi uno script può avviare la ROM, premere i tasti, leggere RAM, VRAM e memoria degli sprite, e uscire con un codice di stato. Per un test basta e avanza.
+Durante la Hack Week 26 ho scritto [Hack to the Future](https://github.com/ilmanzo/hw26-hack-to-the-future), un endless runner per il Nintendo Entertainment System, in C. Una console del 1983 non ha debugger a cui attaccarsi, non ha `printf` e non ha framework di test. Ha però un emulatore: [Mesen2](https://github.com/SourMesen/Mesen2) integra un motore di scripting **Lua** (se vi serve un ripasso sul linguaggio, potete consultare i miei [precedenti post su Lua](/post/il-linguaggio-lua-01/)) e una modalità headless `--testRunner`, quindi uno script può avviare la ROM, premere i tasti, leggere RAM, VRAM e memoria degli sprite, e uscire con un codice di stato. Per un test basta e avanza.
 
 Il gioco è arrivato ad avere una decina di file di test Lua, e mi hanno salvato più volte (un drone che non colpiva mai il giocatore fermo, una HUD che scorreva insieme al campo di gioco...). In questa serie ricostruisco l'idea da zero, nel programma più piccolo possibile, seguendo il classico ciclo **red-green-refactor**:
 
@@ -238,6 +238,7 @@ make: *** [Makefile:47: test] Error 1
 
 - il [wiki di NESdev](https://www.nesdev.org/wiki/PPU_programmer_reference) è il riferimento per tutto quanto sopra: [nametable](https://www.nesdev.org/wiki/PPU_nametables), [palette](https://www.nesdev.org/wiki/PPU_palettes), [OAM](https://www.nesdev.org/wiki/PPU_OAM) e il suo limite di 8 sprite per linea, [NROM](https://www.nesdev.org/wiki/NROM)
 - la [referenza dell'API Lua di Mesen2](https://www.mesen.ca/docs/apireference.html) documenta `emu.read`, `emu.write`, `emu.stop` e le callback su cui è costruito l'harness
+- la mia [serie di articoli sul linguaggio Lua](/post/il-linguaggio-lua-01/) se volete rispolverare la sintassi e le basi del linguaggio
 - [llvm-mos](https://llvm-mos.org/) include `examples/nes` nell'SDK: programmi piccoli che vale la pena compilare e leggere
 - [nesdoug.com](https://nesdoug.com/) e l'header `neslib` nell'SDK per il lato C della programmazione NES
 

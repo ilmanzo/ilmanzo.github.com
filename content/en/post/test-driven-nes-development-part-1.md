@@ -16,7 +16,7 @@ cover:
 
 ## 🎮 Why test an NES game?
 
-During Hack Week 26 I wrote [Hack to the Future](https://github.com/ilmanzo/hw26-hack-to-the-future), an endless runner for the Nintendo Entertainment System, in C. A 1983 console has no debugger you can attach to, no `printf`, and no unit test framework. What it has is an emulator: [Mesen2](https://github.com/SourMesen/Mesen2) embeds a **Lua** scripting engine and a headless `--testRunner` mode, so a script can run the ROM, press buttons, read RAM, VRAM and sprite memory, and exit with a status code. That is everything a test needs.
+During Hack Week 26 I wrote [Hack to the Future](https://github.com/ilmanzo/hw26-hack-to-the-future), an endless runner for the Nintendo Entertainment System, in C. A 1983 console has no debugger you can attach to, no `printf`, and no unit test framework. What it has is an emulator: [Mesen2](https://github.com/SourMesen/Mesen2) embeds a **Lua** scripting engine (if you need a refresher, see my [previous Lua posts](/post/il-linguaggio-lua-01/)) and a headless `--testRunner` mode, so a script can run the ROM, press buttons, read RAM, VRAM and sprite memory, and exit with a status code. That is everything a test needs.
 
 The game ended up with about ten Lua test files, and they saved me many times (a drone that never hit a standing player, a HUD that scrolled with the playfield...). In this series I will rebuild the idea from scratch, in the smallest possible program, following the classic **red-green-refactor** loop:
 
@@ -229,6 +229,7 @@ make: *** [Makefile:47: test] Error 1
 
 - the [NESdev wiki](https://www.nesdev.org/wiki/PPU_programmer_reference) is the reference for everything above: [nametables](https://www.nesdev.org/wiki/PPU_nametables), [palettes](https://www.nesdev.org/wiki/PPU_palettes), [OAM](https://www.nesdev.org/wiki/PPU_OAM) and its 8-sprites-per-line limit, [NROM](https://www.nesdev.org/wiki/NROM)
 - the [Mesen2 Lua API reference](https://www.mesen.ca/docs/apireference.html) documents `emu.read`, `emu.write`, `emu.stop` and the callbacks the harness is built on
+- my [multi-part series on the Lua language](/post/il-linguaggio-lua-01/) if you want a primer or refresher on Lua itself
 - [llvm-mos](https://llvm-mos.org/) ships `examples/nes` in the SDK: small programs that are worth compiling and reading
 - [nesdoug.com](https://nesdoug.com/) and the `neslib` header in the SDK for the C side of NES programming
 

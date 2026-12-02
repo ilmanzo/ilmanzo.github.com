@@ -20,11 +20,11 @@ author = "Andrea Manzini"
     <span class="cv-metric-label">Advent of Code Stars</span>
   </div>
   <div class="cv-metric-box">
-    <span class="cv-metric-num">20+</span>
+    <span class="cv-metric-num">30+</span>
     <span class="cv-metric-label">OBS Packages</span>
   </div>
   <div class="cv-metric-box">
-    <span class="cv-metric-num">15+</span>
+    <span class="cv-metric-num">16+</span>
     <span class="cv-metric-label">Public Tech Talks</span>
   </div>
 </div>
@@ -93,8 +93,8 @@ Systems Engineer and Quality Engineering Automation specialist with over three d
     <ul>
       <li>Automated test suite development and quality assurance across enterprise squads (Security, Kernel/LTP, Core OS, SAP HA, Multi-Linux Manager/Uyuni, and Cloud Containers).</li>
       <li>Authored internal and open-source tooling, notably <strong>BinaryCoverage</strong> (Go + eBPF dynamic function coverage without recompilation) and <strong>q2boot</strong> (multi-architecture VM launcher).</li>
-      <li>Maintained 20+ packages on openSUSE OBS; submitted and merged 35+ upstream PRs into <code>os-autoinst-distri-opensuse</code> and <code>uyuni-project</code>.</li>
-      <li>Mentored colleagues (<em>"Coffee with Andrea"</em> technical 1:1 sessions, onboarding new engineers) and contributed over 1,200 commits on GitHub in 2026.</li>
+      <li>Maintained 30+ packages on openSUSE OBS; submitted and merged ~100 upstream PRs into <code>os-autoinst-distri-opensuse</code> and <code>uyuni-project</code>.</li>
+      <li>Mentored colleagues (<em>"Coffee with Andrea"</em> technical 1:1 sessions, onboarding new engineers) and contributed over 1,500 commits on GitHub in 2026.</li>
     </ul>
     <div class="cv-job-stack">
       <span class="cv-tag">openQA</span>

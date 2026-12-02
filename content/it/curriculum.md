@@ -20,11 +20,11 @@ author = "Andrea Manzini"
     <span class="cv-metric-label">Advent of Code Stars</span>
   </div>
   <div class="cv-metric-box">
-    <span class="cv-metric-num">20+</span>
+    <span class="cv-metric-num">30+</span>
     <span class="cv-metric-label">Pacchetti OBS</span>
   </div>
   <div class="cv-metric-box">
-    <span class="cv-metric-num">15+</span>
+    <span class="cv-metric-num">16+</span>
     <span class="cv-metric-label">Talk Pubblici</span>
   </div>
 </div>
@@ -93,8 +93,8 @@ Ingegnere di sistema e specialista in Quality Engineering Automation con oltre t
     <ul>
       <li>Sviluppo di suite di test automatizzati e QA per rilasci enterprise attraverso rotazioni di squad (Security, Kernel/LTP, Core OS, SAP HA, Multi-Linux Manager/Uyuni e Cloud Containers).</li>
       <li>Progettazione e sviluppo di tool interni e open source, in particolare <strong>BinaryCoverage</strong> (copertura dinamica del codice a runtime in Go + eBPF senza ricompilazione) e <strong>q2boot</strong> (lanciatore VM multi-architettura).</li>
-      <li>Manutentore di oltre 20 pacchetti su openSUSE OBS; 35+ pull request upstream accettate in <code>os-autoinst-distri-opensuse</code> e <code>uyuni-project</code>.</li>
-      <li>Mentoring tecnico (sessioni 1:1 <em>"Coffee with Andrea"</em>, onboarding colleghi) e oltre 1.200 contributi GitHub nel 2026.</li>
+      <li>Manutentore di oltre 30 pacchetti su openSUSE OBS; ~100 pull request upstream accettate in <code>os-autoinst-distri-opensuse</code> e <code>uyuni-project</code>.</li>
+      <li>Mentoring tecnico (sessioni 1:1 <em>"Coffee with Andrea"</em>, onboarding colleghi) e oltre 1.500 contributi GitHub nel 2026.</li>
     </ul>
     <div class="cv-job-stack">
       <span class="cv-tag">openQA</span>
@@ -299,7 +299,7 @@ Ingegnere di sistema e specialista in Quality Engineering Automation con oltre t
   <div class="cv-card">
     <h3>Hackathon & Ruoli Community</h3>
     <ul>
-      <li><strong>Advent of Code 500★</strong>: 100% di puzzle risolti su 10 edizioni (2015–2024); attivo nel 2025.</li>
+      <li><strong>Advent of Code 500★</strong>: 100% di puzzle risolti su 10 edizioni (2015–2025); attivo nel 2026.</li>
       <li><strong>SUSE Hackweek</strong>: Vincitore (2025) con AI Changelog Insight Engine; retro NES runner (2026).</li>
       <li><strong>Crystal Language Ambassador</strong>: Nominato nel 2023 per l'evangelizzazione della community.</li>
       <li><strong>Podcast</strong>: Ospite su <a href="https://pointerpodcast.it/">Pointer Podcast</a> e <a href="https://www.gitbar.it/">Gitbar podcast</a>.</li>

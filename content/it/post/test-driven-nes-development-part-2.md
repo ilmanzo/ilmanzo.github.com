@@ -17,7 +17,7 @@ cover:
 
 ## 🔁 Dove eravamo rimasti
 
-Nella [parte 1](/post/test-driven-nes-development-part-1/) abbiamo allestito un progetto NES vuoto e un test, `tests/hello.lua`, che si aspetta "HELLO" nella nametable alla colonna 12, riga 14. La suite falliva come previsto, dato che la nametable non veniva ancora scritta. Oggi faremo due giri del ciclo:
+Nella [parte 1](/it/post/test-driven-nes-development-part-1/) abbiamo allestito un progetto NES vuoto e un test, `tests/hello.lua`, che si aspetta "HELLO" nella nametable alla colonna 12, riga 14. La suite falliva come previsto, dato che la nametable non veniva ancora scritta. Oggi faremo due giri del ciclo:
 
 1. 🟢 far passare `hello.lua` con il minimo codice indispensabile
 2. 🔴 verificare perché il test passa ma lo schermo resta nero
@@ -167,4 +167,4 @@ I test precedenti passano ancora, mentre `hello_again.lua` fallisce trovando byt
 
 ## ⏭️ Prossimo episodio
 
-Nella [parte 3](https://ilmanzo.github.io/post/it/test-driven-nes-development-part-3/ generalizzeremo la funzione per stampare il testo a coordinate arbitrarie, estrarremo gli helper Lua condivisi ed elimineremo le duplicazioni nei test una volta tornati sul verde. Poi passeremo agli sprite.
+Nella [parte 3](/it/post/test-driven-nes-development-part-3/) generalizzeremo la funzione per stampare il testo a coordinate arbitrarie, estrarremo gli helper Lua condivisi ed elimineremo le duplicazioni nei test una volta tornati sul verde. Poi passeremo agli sprite.

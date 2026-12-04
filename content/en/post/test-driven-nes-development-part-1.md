@@ -235,4 +235,4 @@ make: *** [Makefile:47: test] Error 1
 
 ## ⏭️ Next
 
-In [part 2](https://ilmanzo.github.io/post/en/test-driven-nes-development-part-2/) we'll make this test pass with the dumbest code possible, and then write the next failing test: the same greeting at a different position, to get us out of the hard-coded cheat.
+In [part 2](/post/test-driven-nes-development-part-2/) we'll make this test pass with the dumbest code possible, and then write the next failing test: the same greeting at a different position, to get us out of the hard-coded cheat.

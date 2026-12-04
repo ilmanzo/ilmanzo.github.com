@@ -166,4 +166,4 @@ The earlier tests still pass, but `hello_again.lua` fails because nothing was wr
 
 ## ⏭️ Next
 
-In [part 3](https://ilmanzo.github.io/post/en/test-driven-nes-development-part-3/), we will generalize the text routine to handle arbitrary screen coordinates, extract shared Lua helpers, and clean up the duplicated test code once we are back on green. From there, we will move on to sprites.
+In [part 3](/post/test-driven-nes-development-part-3/), we will generalize the text routine to handle arbitrary screen coordinates, extract shared Lua helpers, and clean up the duplicated test code once we are back on green. From there, we will move on to sprites.

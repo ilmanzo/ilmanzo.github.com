@@ -13,7 +13,7 @@ date: 2026-12-04
 
 ## 🔁 Dove eravamo rimasti
 
-Nella [parte 2](/post/test-driven-nes-development-part-2/) abbiamo fatto passare `hello.lua` con il minimo codice indispensabile, caricato un font nella CHR-ROM per far passare anche `font.lua`, e scritto `hello_again.lua`, che si aspetta lo stesso saluto alla colonna 4, riga 6. La suite di test si era chiusa in rosso. Oggi completiamo un intero ciclo TDD passando per tutti e tre i passaggi:
+Nella [parte 2](/it/post/test-driven-nes-development-part-2/) abbiamo fatto passare `hello.lua` con il minimo codice indispensabile, caricato un font nella CHR-ROM per far passare anche `font.lua`, e scritto `hello_again.lua`, che si aspetta lo stesso saluto alla colonna 4, riga 6. La suite di test si era chiusa in rosso. Oggi completiamo un intero ciclo TDD passando per tutti e tre i passaggi:
 
 1. 🟢 far passare `hello_again.lua` generalizzando la logica del saluto
 2. 🔵 ripulire il codice duplicato nei test Lua ora che la suite è verde

@@ -17,12 +17,12 @@ cover:
 
 ## 🔁 Dove eravamo rimasti
 
-Nella [parte 1](/post/test-driven-nes-development-part-1/) abbiamo allestito un progetto NES vuoto e un test, `tests/hello.lua`, che si aspetta "HELLO" nella nametable alla colonna 12, riga 14. La suite era **rossa**, per il motivo giusto. Oggi faremo due giri del ciclo:
+Nella [parte 1](/post/test-driven-nes-development-part-1/) abbiamo allestito un progetto NES vuoto e un test, `tests/hello.lua`, che si aspetta "HELLO" nella nametable alla colonna 12, riga 14. La suite falliva come previsto, dato che la nametable non veniva ancora scritta. Oggi faremo due giri del ciclo:
 
-1. 🟢 far passare `hello.lua` con il minimo codice possibile
-2. 🔴 notare che il verde non basta: lo schermo è ancora vuoto
-3. 🟢 aggiungere un font
-4. 🔴 scrivere un test che il codice minimale non può superare
+1. 🟢 far passare `hello.lua` con il minimo codice indispensabile
+2. 🔴 verificare perché il test passa ma lo schermo resta nero
+3. 🟢 caricare un font nella CHR-ROM
+4. 🔴 scrivere un test che smaschera la scorciatoia hard-coded
 
 Il codice si trova sul branch [`part-2`](https://github.com/ilmanzo/nes-tdd-demo/tree/part-2) di [nes-tdd-demo](https://github.com/ilmanzo/nes-tdd-demo): `git clone -b part-2 https://github.com/ilmanzo/nes-tdd-demo`.
 
@@ -59,15 +59,15 @@ PASS: nametable row 14 col 12 expected "HELLO" got "HELLO"
 ALL PASSED
 ```
 
-Verde. Ed ecco l'emulatore che mostra la stessa ROM:
+Il test passa, ma avviando la ROM nell'emulatore lo schermo rimane completamente nero:
 
 ![verde, ma lo schermo è vuoto](/img/nes_tdd/nes-tdd-2-blank.png)
 
-La nametable contiene *numeri* di tile; ciò che si vede dipende da cosa c'è disegnato in quei tile, e la nostra ROM non ha ancora grafica. Il test è verde e lo schermo è nero: la nostra suite ha una falla.
+La nametable memorizza soltanto indici di tile. Ciò che appare a video dipende dalla grafica associata a quegli indici, e al momento la nostra cartuccia ha una ROM grafica vuota. Il test passa, ma a schermo non si vede nulla.
 
 ## 🔴 ROSSO: i pixel
 
-Ecco un nuovo test scritto appositamente per intercettare ciò che il test esistente ha mancato. I pixel risiedono nelle *pattern table*, 8 KB di CHR-ROM sulla nostra cartuccia NROM. Ciascun tile 8×8 usa un formato planare a 2 bit per pixel (2BPP): 8 byte per il bitplane 0 seguiti da 8 byte per il bitplane 1, per un totale di 16 byte a tile. Con la nostra convenzione (numero di tile = codice ASCII), il tile per `H` inizia all'indirizzo PPU `72 * 16`. Una lettera disegnata ha dei byte diversi da zero in quella posizione:
+Per intercettare questo buco serve un test che controlli le pattern table, gli 8 KB di CHR-ROM che contengono la grafica vera e propria dei tile. Ciascun tile 8×8 usa un formato planare a 2 bit per pixel (2BPP): 8 byte per il bitplane 0 seguiti da 8 byte per il bitplane 1, per un totale di 16 byte a tile. Se facciamo corrispondere il numero del tile al codice ASCII, il glifo della `H` inizia all'indirizzo PPU `72 * 16`. Una lettera disegnata deve contenere byte diversi da zero in quell'intervallo:
 
 ```lua
 T.run(function()
@@ -95,13 +95,13 @@ FAIL: pattern tile "O" (79) expected lit pixels, got 0 non-zero bytes
 RED: tests/font.lua has failing checks
 ```
 
-Rosso, e per il motivo giusto: nessuna grafica presente.
+Il test fallisce su tutti e quattro i caratteri perché la CHR-ROM non contiene ancora dati grafici.
 
 ## 🔤 VERDE: un font nella CHR-ROM
 
-Non ho voglia di disegnare i glifi a mano, e per il NES esistono già font pronti sotto forma di file `.chr`. Ho preso `Alpha.chr` dagli esempi dei tutorial di [nesdoug](https://nesdoug.com/) di Doug Fraker, l'autore della libreria `nesdoug` con cui effettuiamo il link. È rilasciato sotto **licenza MIT**: ho copiato il file e il testo della licenza inalterati dentro `assets/`, come richiesto dalla licenza. Si tratta di un'immagine CHR da 8 KB, l'esatta dimensione della ROM grafica della nostra cartuccia, e numero di tile = codice ASCII, come presuppone il nostro test. Nessuna conversione necessaria.
+Non ho voglia di disegnare i glifi a mano, e per il NES esistono già font pronti sotto forma di file `.chr`. Ho preso `Alpha.chr` dagli esempi dei tutorial di [nesdoug](https://nesdoug.com/) di Doug Fraker, autore della libreria con cui effettuiamo il link. È distribuito con licenza MIT: ho copiato il file e la licenza dentro `assets/`. È un'immagine CHR da 8 KB che mappa già i tile sui codici ASCII e riempie esattamente la ROM grafica della cartuccia, senza bisogno di conversioni.
 
-L'unico compito rimasto è portare gli 8192 byte dentro la ROM, nella sezione che lo script del linker di llvm-mos mappa sulla ROM grafica. Un file assembly fa tutto con una sola direttiva, `src/chr.s`:
+Per inserire questi 8.192 byte nella sezione che lo script del linker di llvm-mos riserva alla ROM grafica, basta un file assembly con una sola direttiva (`src/chr.s`):
 
 ```asm
 .section .chr_rom,"a",@progbits
@@ -130,11 +130,11 @@ ALL PASSED
 
 ![HELLO, disegnato con il font](/img/nes_tdd/nes-tdd-2-green.png)
 
-Da notare che `hello.lua` da solo sarebbe rimasto verde con una CHR-ROM vuota: è stato `font.lua` ad accorgersene.
+Senza `font.lua`, `hello.lua` sarebbe rimasto verde anche con la CHR-ROM completamente vuota.
 
 ## 🔴 Di nuovo ROSSO
 
-Ora facciamo fallire il test con la scrittura hard-coded: stesso saluto, ma in un altro punto. `tests/hello_again.lua` è una copia di `hello.lua` con `COL, ROW = 4, 6`, e va per ultimo in `TESTS`:
+Per costringere il codice ad abbandonare le coordinate fisse, aggiungiamo un test che si aspetta lo stesso messaggio in un'altra posizione dello schermo. `tests/hello_again.lua` è una copia di `hello.lua` con `COL, ROW = 4, 6`, e va per ultimo in `TESTS`:
 
 ```
 $ make test
@@ -154,11 +154,11 @@ make: *** [Makefile:38: test] Error 1
 
 ![HELLO solo nella vecchia posizione](/img/nes_tdd/nes-tdd-2-red.png)
 
-Rosso, per il motivo giusto: gli altri test passano ancora, questo trova zeri dove si aspetta lettere. Tre dettagli:
+I test precedenti passano ancora, mentre `hello_again.lua` fallisce trovando byte nulli alla riga 6, colonna 4. Tre note sull'impostazione:
 
-- sì, `hello_again.lua` duplica `hello.lua`, inclusa `printable`. Siamo sul rosso, e fare refactoring sul rosso è sbagliato: la pulizia aspetta la barra verde nella parte 3.
-- il ciclo nel `Makefile` si ferma al primo rosso, così fallisce una sola cosa alla volta. Che è comunque l'ordine naturale del TDD.
-- per essere sicuro che il primo verde fosse meritato, ho ripristinato `src/main.c` e ricompilato: `hello.lua` fallisce di nuovo con il suo messaggio. Un test che resta verde senza il codice che testa non dimostra niente.
+- `hello_again.lua` per ora duplica deliberatamente `hello.lua` e l'helper `printable`. Fare refactoring quando i test sono rossi rischia di mascherare problemi; la pulizia del codice duplicato aspetterà una suite verde nella parte 3.
+- il ciclo nel `Makefile` si ferma al primo errore, isolando un problema alla volta.
+- ripristinando temporaneamente `src/main.c` si verifica che `hello.lua` torni a fallire. Un test che resta verde anche senza il codice che dovrebbe verificare non serve a nulla.
 
 ## 📚 Crediti e letture
 
@@ -167,4 +167,4 @@ Rosso, per il motivo giusto: gli altri test passano ancora, questo trova zeri do
 
 ## ⏭️ Prossimo episodio
 
-Nella parte 3 faremo passare `hello_again.lua` nel modo giusto: una funzione che disegna un saluto in qualsiasi posizione, un helper condiviso nella libreria Lua e i test rimessi in ordine sotto la barra verde. Poi un nuovo rosso: aggiungeremo uno *sprite*.
+Nella [parte 3](https://ilmanzo.github.io/post/it/test-driven-nes-development-part-3/ generalizzeremo la funzione per stampare il testo a coordinate arbitrarie, estrarremo gli helper Lua condivisi ed elimineremo le duplicazioni nei test una volta tornati sul verde. Poi passeremo agli sprite.

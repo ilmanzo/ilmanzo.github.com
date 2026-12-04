@@ -244,4 +244,4 @@ make: *** [Makefile:47: test] Error 1
 
 ## ⏭️ Prossimo episodio
 
-Nella [parte 2](https://ilmanzo.github.io/post/test-driven-nes-development-part-2/) faremo passare questo test con il codice più stupido possibile, e poi scriviamo il test successivo che fallisce: lo stesso saluto in un'altra posizione, per uscire dal trucco hard-coded.
+Nella [parte 2](https://ilmanzo.github.io/post/it/test-driven-nes-development-part-2/) faremo passare questo test con il codice più stupido possibile, e poi scriviamo il test successivo che fallisce: lo stesso saluto in un'altra posizione, per uscire dal trucco hard-coded.

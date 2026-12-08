@@ -1,5 +1,5 @@
-<video class="video-shortcode" preload='{{.Get "preload" }}' controls>
-    <source src='{{ .Get "src" }}' type='{{.Get "type" }}'>
+<video class="video-shortcode" preload='{{ or (.Get "preload") "auto" }}' controls{{ if .Get "autoplay" }} autoplay{{ end }}{{ if .Get "loop" }} loop{{ end }}{{ if or (.Get "muted") (.Get "autoplay") }} muted playsinline{{ end }}>
+    <source src='{{ .Get "src" }}' type='{{ or (.Get "type") "video/mp4" }}'>
     There should have been a video here but your browser does not seem
     to support it.
 </video>

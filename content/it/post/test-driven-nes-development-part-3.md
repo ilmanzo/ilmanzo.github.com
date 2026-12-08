@@ -164,4 +164,4 @@ Questo test verifica che i dati dello sprite siano presenti nella OAM, senza con
 
 ## ⏭️ Prossimi passi
 
-Nella parte 4 faremo passare `sprite.lua` con il minimo codice indispensabile, per poi scrivere il prossimo test che fallisce: tenere premuto un tasto del d-pad per muovere lo sprite. È qui che la configurazione della porta controller della parte 1 tornerà finalmente utile.
+Nella [parte 4](/it/post/test-driven-nes-development-part-4/) faremo passare `sprite.lua` con il minimo codice indispensabile, per poi scrivere il prossimo test che fallisce: tenere premuto un tasto del d-pad per muovere lo sprite. È qui che la configurazione della porta controller della parte 1 tornerà finalmente utile.

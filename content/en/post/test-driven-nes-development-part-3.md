@@ -163,4 +163,4 @@ This test verifies sprite data in OAM without checking whether pixels appear on 
 
 ## ⏭️ Next
 
-In part 4 we make `sprite.lua` pass with minimal code, then write the next failing test: holding a d-pad button to move the sprite. That is where the controller port configuration from part 1 comes into play.
+In [part 4](/post/test-driven-nes-development-part-4/) we make `sprite.lua` pass with minimal code, then write the next failing test: holding a d-pad button to move the sprite. That is where the controller port configuration from part 1 comes into play.
